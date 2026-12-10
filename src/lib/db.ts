@@ -14,6 +14,8 @@ class ReadingDb extends Dexie {
   books!: Table<Book, string>;
   settings!: Table<Setting, string>;
   constructor() {
+    // The database keeps its original name so books saved before the
+    // rename to ChapterCat are still here.
     super('simple-reading-tracker');
     this.version(1).stores({
       books: 'id, status, isbn13, sourceKey, updatedAt, title',

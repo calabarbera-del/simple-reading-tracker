@@ -157,3 +157,13 @@ describe('progress', () => {
     expect(timesRead(b)).toBe(1);
   });
 });
+
+describe('rename to ChapterCat', () => {
+  it('still restores spreadsheets saved before the rename', async () => {
+    const old = 'Book Id,Title,Author,Exclusive Shelf,Bookshelves,Simple Reading Tracker Id,Simple Reading Tracker Status\n,Emma,Jane Austen,set-aside,set-aside,abc-123,setaside\n';
+    const p = parseImportFile(old, 'old.csv');
+    expect(p.source).toBe('ours');
+    expect(p.books[0].status).toBe('setaside');
+    expect(p.books[0].sourceKey).toBe('ours:abc-123');
+  });
+});

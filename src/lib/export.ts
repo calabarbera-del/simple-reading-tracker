@@ -21,7 +21,7 @@ export function booksToCsv(books: Book[]): string {
     'Average Rating', 'Publisher', 'Binding', 'Number of Pages', 'Year Published', 'Original Publication Year',
     'Date Read', 'Date Added', 'Bookshelves', 'Bookshelves with positions', 'Exclusive Shelf', 'My Review',
     'Spoiler', 'Private Notes', 'Read Count', 'Owned Copies',
-    'Simple Reading Tracker Id', 'Simple Reading Tracker Status', 'Current Page', 'Percent Read',
+    'ChapterCat Id', 'ChapterCat Status', 'Current Page', 'Percent Read',
   ];
   const rows = books.map((b) => {
     const shelf = GOODREADS_STATUS[b.status];
@@ -41,7 +41,7 @@ export function booksToCsv(books: Book[]): string {
 /** Everything, exactly as stored. */
 export function booksToJson(books: Book[]): string {
   return JSON.stringify(
-    { app: 'Simple Reading Tracker', version: 1, savedAt: new Date().toISOString(), books },
+    { app: 'ChapterCat', version: 1, savedAt: new Date().toISOString(), books },
     null,
     2,
   );
