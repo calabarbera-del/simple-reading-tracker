@@ -16,6 +16,7 @@ export default function ReadingNow() {
       <h1 tabIndex={-1}>Reading now</h1>
       {books === undefined ? null : books.length === 0 ? (
         <div className="card empty">
+          <img className="mascot" src="./icon.svg" alt="Charlie, the ChapterCat, reading a book" />
           <p style={{ fontSize: '1.15rem' }}>
             {total ? 'You are not reading anything right now.' : 'Welcome! Let’s put your books in.'}
           </p>

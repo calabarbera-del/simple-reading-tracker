@@ -53,3 +53,9 @@ it('paper danger and success buttons meet 7:1 with white text', () => {
   expect(ratio(paper.success, paper.surface)).toBeGreaterThanOrEqual(7);
   expect(ratio(paper.danger, paper.surface)).toBeGreaterThanOrEqual(7);
 });
+
+it('sky blue highlights keep text readable', () => {
+  expect(ratio(paper.ink, paper['sky-2'])).toBeGreaterThanOrEqual(7);
+  expect(ratio(paper.primary, paper['sky-2'])).toBeGreaterThanOrEqual(7);
+  expect(ratio(paper.primary, paper.track)).toBeGreaterThanOrEqual(4.5); // progress fill vs track
+});
