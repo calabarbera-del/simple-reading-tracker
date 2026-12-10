@@ -1,1 +1,49 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><rect width="512" height="512" rx="96" fill="#C85A32"/><path d="M150 205 168 92 238 160z M362 205 344 92 274 160z" fill="#231F1E"/><ellipse cx="256" cy="215" rx="118" ry="92" fill="#231F1E"/><ellipse cx="214" cy="205" rx="15" ry="20" fill="#F2C14E"/><ellipse cx="298" cy="205" rx="15" ry="20" fill="#F2C14E"/><path d="M84 268c60-26 120-26 172 8v170c-52-34-112-34-172-8z" fill="#FAF6F0"/><path d="M428 268c-60-26-120-26-172 8v170c52-34 112-34 172-8z" fill="#F3ECE1"/><path d="M256 276v170" stroke="#E5DDD0" stroke-width="4"/></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <rect width="512" height="512" rx="96" fill="#9FD4F2"/>
+  <!-- body -->
+  <path d="M96 512 C96 400 150 330 256 330 C362 330 416 400 416 512Z" fill="#141414"/>
+  <!-- ears -->
+  <path d="M120 190 L138 52 L236 120Z" fill="#141414"/>
+  <path d="M392 190 L374 52 L276 120Z" fill="#141414"/>
+  <path d="M146 160 L154 86 L210 124Z" fill="#4A4246"/>
+  <path d="M366 160 L358 86 L302 124Z" fill="#4A4246"/>
+  <g stroke="#E8E8E8" stroke-width="3" stroke-linecap="round" opacity="0.8">
+    <path d="M160 150 L176 116"/><path d="M168 154 L188 124"/>
+    <path d="M352 150 L336 116"/><path d="M344 154 L324 124"/>
+  </g>
+  <!-- head -->
+  <ellipse cx="256" cy="215" rx="150" ry="128" fill="#141414"/>
+  <!-- all-white chin flowing into the white chest (a V-shaped bib) -->
+  <path d="M214 330 C214 316 236 312 256 312 C276 312 298 316 298 330 C328 336 352 348 362 362 C342 422 296 464 256 508 C216 464 170 422 150 362 C160 348 184 336 214 330Z" fill="#FFFFFF"/>
+  <!-- eyes -->
+  <ellipse cx="192" cy="205" rx="30" ry="33" fill="#F2B33D"/>
+  <ellipse cx="320" cy="205" rx="30" ry="33" fill="#F2B33D"/>
+  <ellipse cx="192" cy="205" rx="6" ry="25" fill="#141414"/>
+  <ellipse cx="320" cy="205" rx="6" ry="25" fill="#141414"/>
+  <circle cx="201" cy="193" r="5" fill="#FFFFFF"/>
+  <circle cx="329" cy="193" r="5" fill="#FFFFFF"/>
+  <!-- nose -->
+  <path d="M242 266 H270 L256 282Z" fill="#3A3438"/>
+  <!-- white "mustache" spot under the nose -->
+  <path d="M245 287 C250 282 262 282 267 287 C265 297 260 300 256 300 C252 300 247 297 245 287Z" fill="#FFFFFF"/>
+  <!-- whiskers -->
+  <g stroke="#FFFFFF" stroke-width="3" stroke-linecap="round" fill="none" opacity="0.95">
+    <path d="M220 292 C180 284 140 282 92 290"/>
+    <path d="M220 300 C178 300 140 306 98 320"/>
+    <path d="M222 308 C186 316 150 330 116 350"/>
+    <path d="M292 292 C332 284 372 282 420 290"/>
+    <path d="M292 300 C334 300 372 306 414 320"/>
+    <path d="M290 308 C326 316 362 330 396 350"/>
+  </g>
+  <!-- open book held in front, dark blue cover -->
+  <path d="M110 430 C170 410 220 414 256 436 C292 414 342 410 402 430 L402 512 L110 512Z" fill="#1A4A80"/>
+  <path d="M126 438 C176 422 222 426 252 446 L252 512 L126 512Z" fill="#FFFFFF"/>
+  <path d="M386 438 C336 422 290 426 260 446 L260 512 L386 512Z" fill="#EAF6FD"/>
+  <g stroke="#9FD4F2" stroke-width="5" stroke-linecap="round">
+    <path d="M150 460 C180 452 210 454 236 466"/><path d="M150 482 C180 474 210 476 236 488"/>
+    <path d="M362 460 C332 452 302 454 276 466"/><path d="M362 482 C332 474 302 476 276 488"/>
+  </g>
+  <!-- Charlie's white paw on the page -->
+  <ellipse cx="318" cy="438" rx="34" ry="24" fill="#FFFFFF" stroke="#141414" stroke-width="5"/>
+  <path d="M306 424 V436 M320 422 V436 M333 425 V436" stroke="#C9C9C9" stroke-width="3" stroke-linecap="round"/>
+</svg>
