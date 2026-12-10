@@ -45,7 +45,7 @@ export default function App() {
     <ToastProvider>
       <div className="app">
         <header className="topbar">
-          <span className="name">Simple Reading Tracker</span>
+          <span className="name">ChapterCat</span>
           <button className="btn" onClick={() => setHelp(true)}>
             <span aria-hidden="true">?</span> Help
           </button>

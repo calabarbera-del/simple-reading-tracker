@@ -110,7 +110,7 @@ function fromGoodreads(rows: Record<string, string>[], ours: boolean): ParsedImp
     const title = g('Title');
     if (!title) { skippedRows.push(i + 2); return; }
     const exclusive = g('Exclusive Shelf');
-    const status = ours ? statusFromWords(g('Simple Reading Tracker Status') || exclusive) : statusFromWords(exclusive);
+    const status = ours ? statusFromWords(g('ChapterCat Status', 'Simple Reading Tracker Status') || exclusive) : statusFromWords(exclusive);
     const ignore = new Set(['read', 'to-read', 'currently-reading', exclusive.toLowerCase()]);
     const collections = g('Bookshelves')
       .split(',')
@@ -119,7 +119,7 @@ function fromGoodreads(rows: Record<string, string>[], ours: boolean): ParsedImp
     const finished = normalizeDate(g('Date Read'));
     const { reads, earlierReadCount } = readsFor(status, finished, num(g('Read Count')));
     const owned = (num(g('Owned Copies')) ?? 0) > 0;
-    const id = g('Simple Reading Tracker Id') || g('Book Id');
+    const id = g('ChapterCat Id', 'Simple Reading Tracker Id') || g('Book Id');
     books.push({
       title,
       author: g('Author', 'Author l-f'),
@@ -212,7 +212,7 @@ function fromBackup(text: string): ParsedImport {
   let data: unknown;
   try { data = JSON.parse(text); } catch { throw new ImportError('This file could not be read. It may be damaged.'); }
   const list = (data as { books?: unknown })?.books;
-  if (!Array.isArray(list)) throw new ImportError('This file is not a copy saved from Simple Reading Tracker.');
+  if (!Array.isArray(list)) throw new ImportError('This file is not a copy saved from ChapterCat.');
   const books: NewBook[] = [];
   const skippedRows: number[] = [];
   list.forEach((b: Partial<Book>, i) => {
@@ -237,7 +237,8 @@ export function parseImportFile(text: string, fileName = ''): ParsedImport {
   const { headers, rows } = parseCsvObjects(text);
   const h = new Set(headers.map((x) => x.toLowerCase()));
   if (headers.length === 0) throw new ImportError('This file is empty.');
-  if (h.has('simple reading tracker id')) return fromGoodreads(rows, true);
+  // Copies saved before the rename used the old column name.
+  if (h.has('chaptercat id') || h.has('simple reading tracker id')) return fromGoodreads(rows, true);
   if (h.has('exclusive shelf') && h.has('title')) return fromGoodreads(rows, false);
   if (h.has('read status') && (h.has('isbn/uid') || h.has('star rating'))) return fromStoryGraph(rows);
   if (['title', 'book title', 'book', 'name'].some((k) => h.has(k))) return fromSpreadsheet(rows);

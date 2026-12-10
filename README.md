@@ -1,4 +1,4 @@
-# Simple Reading Tracker
+# ChapterCat
 
 A calm, private home for the books you own and the books you read. Add a
 book by scanning its barcode, log your page in one tap, and bring your whole

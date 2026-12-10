@@ -1,12 +1,12 @@
 {
-  "name": "Simple Reading Tracker",
-  "short_name": "My Books",
+  "name": "ChapterCat",
+  "short_name": "ChapterCat",
   "description": "A calm, private home for the books you own and the books you read.",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
-  "background_color": "#FAF7F0",
-  "theme_color": "#FAF7F0",
+  "background_color": "#FAF6F0",
+  "theme_color": "#FAF6F0",
   "icons": [
     { "src": "icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" },
     { "src": "icon-192.png", "sizes": "192x192", "type": "image/png" },

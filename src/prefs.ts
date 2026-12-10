@@ -31,7 +31,7 @@ export function applyPrefs(p: Prefs): void {
   root.dataset.theme = p.theme;
   root.style.setProperty('--scale', String(p.textSize));
   const meta = document.querySelector('meta[name="theme-color"]');
-  meta?.setAttribute('content', p.theme === 'night' ? '#121212' : p.theme === 'contrast' ? '#FFFFFF' : '#FAF7F0');
+  meta?.setAttribute('content', p.theme === 'night' ? '#121212' : p.theme === 'contrast' ? '#FFFFFF' : '#FAF6F0');
 }
 
 /** A soft two-note chime, made on the device (no sound file to download). */
