@@ -44,7 +44,7 @@ export default function AddBook({ start }: { start?: string }) {
   const heading = { choose: 'Add a book', scan: 'Scan the barcode', search: 'Type the title or author', isbn: 'Type the ISBN number', manual: 'Add it yourself' }[mode];
 
   return (
-    <section>
+    <section className="narrow">
       <h1 tabIndex={-1}>{heading}</h1>
       {mode !== 'choose' && (
         <button className="btn" style={{ marginBottom: 16 }} onClick={() => open('choose')}>← Other ways to add</button>
@@ -65,7 +65,7 @@ export default function AddBook({ start }: { start?: string }) {
               <button className="btn big" onClick={() => open('scan')}><span className="ico" aria-hidden="true">▦</span> Scan the barcode</button>
               <button className="btn big" onClick={() => open('search')}><span className="ico" aria-hidden="true">Aa</span> Type the title or author</button>
               <button className="btn big" onClick={() => open('isbn')}><span className="ico" aria-hidden="true">#</span> Type the ISBN number</button>
-              <p className="muted" style={{ marginTop: 8 }}>
+              <p className="card" style={{ marginTop: 8 }}>
                 Have a list on Goodreads or The StoryGraph? <a href="#import">Bring all your books over at once</a>.
               </p>
             </div>
@@ -75,9 +75,9 @@ export default function AddBook({ start }: { start?: string }) {
               <Scanner key={scanKey} onIsbn={onIsbn} onTypeInstead={() => open('isbn')} />
             </Suspense>
           )}
-          {mode === 'isbn' && <IsbnEntry onIsbn={onIsbn} />}
+          {mode === 'isbn' && <div className="card"><IsbnEntry onIsbn={onIsbn} /></div>}
           {mode === 'search' && <Search onPick={setFound} onManual={() => open('manual')} />}
-          {mode === 'manual' && <Manual onAdded={added} />}
+          {mode === 'manual' && <div className="card"><Manual onAdded={added} /></div>}
         </>
       )}
     </section>
@@ -183,7 +183,7 @@ function Search({ onPick, onManual }: { onPick: (f: FoundBook) => void; onManual
   };
   return (
     <div>
-      <form onSubmit={(e) => { e.preventDefault(); run(); }}>
+      <form className="card" onSubmit={(e) => { e.preventDefault(); run(); }}>
         <div className="field">
           <label htmlFor="q">Title, author, or both</label>
           <input id="q" type="search" autoFocus value={q} onChange={(e) => setQ(e.target.value)} placeholder="For example: gilead robinson" />
@@ -191,7 +191,7 @@ function Search({ onPick, onManual }: { onPick: (f: FoundBook) => void; onManual
         </div>
         <button className="btn primary wide" type="submit" disabled={!q.trim() || busy}>{busy ? 'Searching…' : 'Search'}</button>
       </form>
-      {err && <p className="error" role="alert">{err}</p>}
+      {err && <p className="card error" role="alert">{err}</p>}
       {results && (
         <div style={{ marginTop: 20 }}>
           <p aria-live="polite" style={{ fontWeight: 700 }}>

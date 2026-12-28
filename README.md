@@ -16,7 +16,9 @@ would rather their reading list stayed on their own device.
   own collections ("Book club", "Signed copies").
 - **Reading now** home screen with one big **Update my page** button per book,
   +10/+1 page buttons, a percent mode for books without page numbers, and a
-  gentle "Did you finish?" with an optional 5-star rating and private note.
+  **Stamp it finished** button, a gentle "Did you finish?" with an optional 5-star rating and private note.
+- **Card catalog look**: each shelf is a drawer, each book an index card, and
+  a date slip shows the latest books finished.
 - **Bring my books over** from Goodreads, The StoryGraph or any spreadsheet
   with a Title column. The format is recognised automatically; you see a
   plain-words preview before anything is added; importing the same file
@@ -50,7 +52,7 @@ would rather their reading list stayed on their own device.
 ```sh
 npm install
 npm run dev      # local preview at http://localhost:5173
-npm test         # importer, ISBN, export and contrast tests
+npm test         # importer, ISBN, export, contrast and screen tests
 npm run build    # static site in dist/
 ```
 

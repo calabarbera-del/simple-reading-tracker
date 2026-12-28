@@ -4,16 +4,19 @@ import { db } from '../lib/db';
 import type { Book } from '../lib/types';
 import { Cover } from '../components/ui';
 import { progressFraction, progressWords } from '../lib/progress';
+import { DateSlip } from '../components/catalog';
 import UpdatePage from './UpdatePage';
 
 export default function ReadingNow() {
   const books = useLiveQuery(() => db.books.where('status').equals('reading').reverse().sortBy('updatedAt'), []);
   const total = useLiveQuery(() => db.books.count(), []);
-  const [updating, setUpdating] = useState<Book | null>(null);
+  const [updating, setUpdating] = useState<{ book: Book; stamp?: boolean } | null>(null);
 
   return (
     <section>
       <h1 tabIndex={-1}>Reading now</h1>
+      <div className="with-slip">
+      <div>
       {books === undefined ? null : books.length === 0 ? (
         <div className="card empty">
           <img className="mascot" src="./icon.svg" alt="Charlie, the ChapterCat, reading a book" />
@@ -31,13 +34,13 @@ export default function ReadingNow() {
           const f = progressFraction(b);
           const words = progressWords(b);
           return (
-            <article className="card book-card" key={b.id} aria-label={b.title}>
-              <a href={`#book-${b.id}`} aria-label={`Details for ${b.title}`} tabIndex={-1}>
+            <article className="card index-card" key={b.id} aria-label={b.title}>
+              <h2 className="title">{b.title}</h2>
+              <a className="cover-link" href={`#book-${b.id}`} aria-label={`Details for ${b.title}`} tabIndex={-1}>
                 <Cover book={b} />
               </a>
-              <div>
-                <h2 className="title">{b.title}</h2>
-                {b.author && <p className="muted" style={{ margin: 0 }}>{b.author}</p>}
+              <div className="info">
+                {b.author && <p className="typed" style={{ margin: 0 }}>{b.author}</p>}
                 <div
                   className="bar"
                   role="progressbar"
@@ -58,12 +61,20 @@ export default function ReadingNow() {
                 <button
                   className="btn primary"
                   style={{ flex: '1 1 220px' }}
-                  onClick={() => setUpdating(b)}
+                  onClick={() => setUpdating({ book: b })}
                   aria-label={`Update page for ${b.title}, ${words}`}
                 >
                   Update my page
                 </button>
-                <a className="btn" style={{ flex: '1 1 140px' }} href={`#book-${b.id}`}>
+                <button
+                  className="btn"
+                  style={{ flex: '1 1 auto', paddingInline: 12 }}
+                  onClick={() => setUpdating({ book: b, stamp: true })}
+                  aria-label={`Stamp it finished: ${b.title}`}
+                >
+                  Stamp it finished
+                </button>
+                <a className="btn" style={{ flex: '1 1 auto', paddingInline: 12 }} href={`#book-${b.id}`}>
                   Details
                 </a>
               </div>
@@ -71,7 +82,10 @@ export default function ReadingNow() {
           );
         })
       )}
-      {updating && <UpdatePage book={updating} onClose={() => setUpdating(null)} />}
+      </div>
+      <DateSlip />
+      </div>
+      {updating && <UpdatePage book={updating.book} start={updating.stamp ? 'finish' : 'page'} onClose={() => setUpdating(null)} />}
     </section>
   );
 }

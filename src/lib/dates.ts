@@ -22,6 +22,13 @@ export function normalizeDate(raw: string | undefined | null): string | undefine
 
 const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
 
+/** "MAR 03 2024", the way a library date stamp prints it. */
+export function stampDate(iso: string): string {
+  const [y, m, d] = iso.split('-').map(Number);
+  if (!y || !m || !d) return iso;
+  return `${MONTHS[m - 1].toUpperCase()} ${String(d).padStart(2, '0')} ${y}`;
+}
+
 /** "Mar 3, 2024" — written out so nobody has to decode 03/04. */
 export function prettyDate(iso: string | undefined): string {
   if (!iso) return '';

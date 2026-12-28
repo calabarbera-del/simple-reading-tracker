@@ -76,7 +76,7 @@ export default function Scanner({ onIsbn, onTypeInstead }: { onIsbn: (isbn13: st
             <video ref={video} muted playsInline aria-label="Camera view" />
             <div className="frame" aria-hidden="true" />
           </div>
-          <p style={{ fontSize: '1.1rem', marginTop: 12 }} aria-live="polite">
+          <p className="card" style={{ fontSize: '1.1rem', marginTop: 12 }} aria-live="polite">
             {notBook
               ? 'That barcode isn’t a book number. Look for the barcode that starts with 978 or 979.'
               : 'Hold the barcode on the back of the book inside the yellow box.'}

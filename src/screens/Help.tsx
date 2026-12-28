@@ -3,11 +3,11 @@ export default function Help() {
     <div>
       <details open>
         <summary>How do I add a book?</summary>
-        <p>Press <strong>Add a book</strong> at the bottom of the screen. You can scan the barcode on the back cover, type the title or author, or type the ISBN number printed under the barcode.</p>
+        <p>Open the <strong>Add a book</strong> drawer. You can scan the barcode on the back cover, type the title or author, or type the ISBN number printed under the barcode.</p>
       </details>
       <details>
         <summary>How do I record my page?</summary>
-        <p>Open <strong>Reading now</strong> and press <strong>Update my page</strong> under the book. Type the page you are on and press <strong>Save</strong>.</p>
+        <p>Open <strong>Reading now</strong> and press <strong>Update my page</strong> under the book. Type the page you are on and press <strong>Save</strong>. When you finish the book, press <strong>Stamp it finished</strong>.</p>
       </details>
       <details>
         <summary>How do I bring my books from Goodreads?</summary>

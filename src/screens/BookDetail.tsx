@@ -3,6 +3,7 @@ import { useLiveQuery } from 'dexie-react-hooks';
 import { db, putBook, removeBook, updateBook } from '../lib/db';
 import { STATUS_ICON, STATUS_LABEL, STATUS_ORDER, type Book, type Status } from '../lib/types';
 import { Cover, Dialog, Stars, go, useToast } from '../components/ui';
+import { Stamp, TabCard } from '../components/catalog';
 import { progressWords, statusChanges, timesRead } from '../lib/progress';
 import { prettyDate } from '../lib/dates';
 import UpdatePage from './UpdatePage';
@@ -38,8 +39,7 @@ export default function BookDetail({ id }: { id: string }) {
   };
 
   const details = [
-    book.format && book.format,
-    book.year && `${book.year}`,
+    [book.format, book.year].filter(Boolean).join(', '),
     book.publisher,
     book.pages && `${book.pages} pages`,
     book.isbn13 && `ISBN ${book.isbn13}`,
@@ -48,20 +48,19 @@ export default function BookDetail({ id }: { id: string }) {
   const times = timesRead(book);
 
   return (
-    <section>
+    <section className="narrow">
       <a className="btn" href="#books" style={{ marginBottom: 16 }}>← Back to My books</a>
-      <div className="book-card" style={{ gridTemplateColumns: 'minmax(0, 140px) minmax(0, 1fr)', marginBottom: 20 }}>
+      <div className="card index-card">
+        <h1 className="title" tabIndex={-1}>{book.title}</h1>
         <Cover book={book} />
-        <div>
-          <h1 tabIndex={-1} style={{ fontSize: '1.4rem' }}>{book.title}</h1>
+        <div className="info typed">
           {book.author && <p style={{ fontSize: '1.1rem' }}>{book.author}{book.otherAuthors ? `, ${book.otherAuthors}` : ''}</p>}
-          {details.length > 0 && <p className="muted">{details.join(' · ')}</p>}
+          {details.length > 0 && <p className="muted">{details.map((d) => <span key={d} style={{ display: 'block' }}>{d}</span>)}</p>}
           {book.owned && <p className="muted">I own a copy</p>}
         </div>
       </div>
 
-      <div className="card">
-        <h2>This book is</h2>
+      <TabCard title="This book is">
         <div className="tabs" role="radiogroup" aria-label="Reading status" style={{ marginBottom: 0 }}>
           {STATUS_ORDER.map((s) => (
             <button key={s} className="btn" role="radio" aria-checked={book.status === s} aria-pressed={book.status === s} onClick={() => setStatus(s)}>
@@ -75,31 +74,25 @@ export default function BookDetail({ id }: { id: string }) {
             <button className="btn primary wide" onClick={() => setUpdating(true)}>Update my page</button>
           </div>
         )}
-      </div>
+      </TabCard>
 
-      <div className="card">
-        <h2>My rating</h2>
+      <TabCard title="My rating">
         <Stars value={book.rating} onChange={(v) => updateBook(book.id, { rating: v })} />
-      </div>
+      </TabCard>
 
       <Collections book={book} />
       <Notes book={book} />
 
-      <div className="card">
-        <h2>When I read it</h2>
+      <TabCard title="When I read it">
         {book.reads.length === 0 && !book.earlierReadCount ? (
           <p className="muted">Nothing recorded yet.</p>
         ) : (
-          <ul>
+          <ul className="reads">
             {book.reads.map((r, i) => (
               <li key={i}>
-                {r.started && r.finished
-                  ? `Read ${prettyDate(r.started)} to ${prettyDate(r.finished)}`
-                  : r.finished
-                    ? `Finished ${prettyDate(r.finished)}`
-                    : r.started
-                      ? `Started ${prettyDate(r.started)}`
-                      : 'Reading (start date not known)'}
+                {r.started && <span className="when">Started <Stamp date={r.started} /></span>}
+                {r.finished && <span className="when">Finished <Stamp date={r.finished} /></span>}
+                {!r.started && !r.finished && 'Reading (start date not known)'}
               </li>
             ))}
             {book.earlierReadCount ? <li>Read {book.earlierReadCount === 1 ? 'once' : `${book.earlierReadCount} times`} before (dates not known)</li> : null}
@@ -107,7 +100,7 @@ export default function BookDetail({ id }: { id: string }) {
         )}
         {times > 1 && <p className="muted">Read {times} times in all.</p>}
         <p className="muted small">Added {prettyDate(book.dateAdded)}</p>
-      </div>
+      </TabCard>
 
       <div className="stack">
         <button className="btn wide" onClick={() => setEditing(true)}>Change the title, author or pages</button>
@@ -131,8 +124,7 @@ function Collections({ book }: { book: Book }) {
   };
   const suggestions = (all ?? []).filter((c) => !book.collections.includes(c)).slice(0, 8);
   return (
-    <div className="card">
-      <h2>Collections</h2>
+    <TabCard title="Collections">
       <p className="muted small">Your own groups, like "Book club" or "Signed copies".</p>
       {book.collections.length > 0 && (
         <div className="row" style={{ marginBottom: 12 }}>
@@ -160,7 +152,7 @@ function Collections({ book }: { book: Book }) {
           ))}
         </div>
       )}
-    </div>
+    </TabCard>
   );
 }
 
@@ -170,8 +162,7 @@ function Notes({ book }: { book: Book }) {
   useEffect(() => setText(book.notes ?? ''), [book.id]); // eslint-disable-line react-hooks/exhaustive-deps
   const dirty = text !== (book.notes ?? '');
   return (
-    <div className="card">
-      <h2><label htmlFor="notes" style={{ font: 'inherit', margin: 0 }}>My notes</label></h2>
+    <TabCard title={<label htmlFor="notes" style={{ font: 'inherit', margin: 0 }}>My notes</label>}>
       <p className="muted small">Only you can see these.</p>
       <textarea id="notes" value={text} onChange={(e) => { setText(e.target.value); setSaved(false); }} />
       <div className="row" style={{ marginTop: 12 }}>
@@ -180,7 +171,7 @@ function Notes({ book }: { book: Book }) {
         </button>
         {saved && !dirty && <span className="ok" role="status">✓ Saved</span>}
       </div>
-    </div>
+    </TabCard>
   );
 }
 

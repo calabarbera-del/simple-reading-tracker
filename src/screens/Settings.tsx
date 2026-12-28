@@ -4,6 +4,7 @@ import { db } from '../lib/db';
 import { booksToCsv, booksToJson, downloadText } from '../lib/export';
 import { loadPrefs, savePrefs, type Prefs, type Theme, type TextSize } from '../prefs';
 import { Dialog, useToast } from '../components/ui';
+import { TabCard } from '../components/catalog';
 import { today } from '../lib/dates';
 import ImportFlow from './ImportFlow';
 
@@ -24,66 +25,59 @@ export default function Settings({ importOpen = false }: { importOpen?: boolean 
   };
 
   return (
-    <section>
+    <section className="narrow">
       <h1 tabIndex={-1}>Settings</h1>
 
-      <div className="card">
-        <h2>Bring my books over</h2>
+      <TabCard title="Bring my books over">
         <p>From Goodreads, The StoryGraph, or any spreadsheet.</p>
         <button className="btn primary wide" onClick={() => setImporting(true)}>Bring my books over</button>
-      </div>
+      </TabCard>
 
-      <div className="card">
-        <h2>Text size</h2>
+      <TabCard title="Text size">
         <div className="tabs" style={{ marginBottom: 0 }}>
           {([[1, 'Large'], [1.15, 'Larger'], [1.3, 'Largest']] as [TextSize, string][]).map(([v, l]) => (
             <button key={l} className="btn" aria-pressed={prefs.textSize === v} onClick={() => set({ textSize: v })}>{l}</button>
           ))}
         </div>
-      </div>
+      </TabCard>
 
-      <div className="card">
-        <h2>Colours</h2>
+      <TabCard title="Colours">
         <div className="tabs" style={{ marginBottom: 0 }}>
           {([['paper', 'Paper (light)'], ['night', 'Night (dark)'], ['contrast', 'Maximum contrast']] as [Theme, string][]).map(([v, l]) => (
             <button key={v} className="btn" aria-pressed={prefs.theme === v} onClick={() => set({ theme: v })}>{l}</button>
           ))}
         </div>
-      </div>
+      </TabCard>
 
-      <div className="card">
-        <h2>Sound</h2>
+      <TabCard title="Sound">
         <p>A soft chime when a barcode is found.</p>
         <div className="tabs" style={{ marginBottom: 0 }}>
           <button className="btn" aria-pressed={prefs.sound} onClick={() => set({ sound: true })}>On</button>
           <button className="btn" aria-pressed={!prefs.sound} onClick={() => set({ sound: false })}>Off</button>
         </div>
-      </div>
+      </TabCard>
 
-      <div className="card">
-        <h2>Save a copy of my books</h2>
+      <TabCard title="Save a copy of my books">
         <p>Your list is yours. Save a copy now and then to keep it safe, or to take it to another app.</p>
         <div className="stack">
           <button className="btn wide" onClick={() => save('csv')} disabled={!count}>Save as a spreadsheet (works with Goodreads and others)</button>
           <button className="btn wide" onClick={() => save('json')} disabled={!count}>Save a full copy (to restore here later)</button>
         </div>
-      </div>
+      </TabCard>
 
-      <div className="card">
-        <h2>Your privacy</h2>
+      <TabCard title="Your privacy">
         <p>Your books are kept only on this device, in this web browser. There are no ads, no tracking and no account.</p>
         <p>
           To find covers and book details, the book's number or the words you search for are sent to{' '}
           <a href="https://openlibrary.org" target="_blank" rel="noreferrer">Open Library</a>, a free, non-profit book catalog. Nothing about you is sent.
         </p>
         <p className="muted">If you clear this browser's history and website data, your books are cleared too. Keep a saved copy.</p>
-      </div>
+      </TabCard>
 
-      <div className="card">
-        <h2>Delete everything</h2>
+      <TabCard title="Delete everything">
         <p>Removes all {count ?? 0} books from this device.</p>
         <button className="btn danger wide" disabled={!count} onClick={() => setConfirmDelete(true)}>Delete everything</button>
-      </div>
+      </TabCard>
 
       <Dialog open={importing} onClose={() => setImporting(false)} title="Bring my books over">
         <ImportFlow onDone={() => setImporting(false)} />

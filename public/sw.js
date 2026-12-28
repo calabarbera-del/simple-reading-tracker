@@ -1,9 +1,9 @@
 // Keeps the app working without internet after the first visit.
 // Only the app's own files are cached; book catalog requests always go to the network.
-const CACHE = 'srt-v1';
+const CACHE = 'srt-v2';
 
 self.addEventListener('install', (e) => {
-  e.waitUntil(caches.open(CACHE).then((c) => c.addAll(['./', './index.html', './manifest.webmanifest', './icon.svg'])));
+  e.waitUntil(caches.open(CACHE).then((c) => c.addAll(['./', './index.html', './manifest.webmanifest', './icon.svg', './charlie-peek.svg'])));
   self.skipWaiting();
 });
 

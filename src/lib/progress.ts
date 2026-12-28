@@ -54,3 +54,10 @@ export function lastFinished(b: Book): string | undefined {
 export function timesRead(b: Book): number {
   return b.reads.filter((r) => r.finished).length + (b.earlierReadCount ?? 0);
 }
+
+/** Every dated finish, newest first. A book read twice appears twice. */
+export function finishedDates(books: Book[]): { id: string; title: string; date: string }[] {
+  return books
+    .flatMap((b) => b.reads.flatMap((r) => (r.finished ? [{ id: b.id, title: b.title, date: r.finished }] : [])))
+    .sort((a, b) => b.date.localeCompare(a.date));
+}
