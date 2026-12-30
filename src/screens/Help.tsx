@@ -3,7 +3,7 @@ export default function Help() {
     <div>
       <details open>
         <summary>How do I add a book?</summary>
-        <p>Open the <strong>Add a book</strong> drawer. You can scan the barcode on the back cover, type the title or author, or type the ISBN number printed under the barcode.</p>
+        <p>Press <strong>Add a book</strong>, the book with a plus on it. You can scan the barcode on the back cover, type the title or author, or type the ISBN number printed under the barcode.</p>
       </details>
       <details>
         <summary>How do I record my page?</summary>

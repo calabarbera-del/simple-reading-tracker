@@ -18,7 +18,7 @@ would rather their reading list stayed on their own device.
   +10/+1 page buttons, a percent mode for books without page numbers, and a
   **Stamp it finished** button, a gentle "Did you finish?" with an optional 5-star rating and private note.
 - **Card catalog look**: each shelf is a drawer, each book an index card, and
-  a date slip shows the latest books finished.
+  Settings and Help are Charlie's paw prints. A date slip shows the latest books finished.
 - **Bring my books over** from Goodreads, The StoryGraph or any spreadsheet
   with a Title column. The format is recognised automatically; you see a
   plain-words preview before anything is added; importing the same file

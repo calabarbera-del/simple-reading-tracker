@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import { Dialog, ToastProvider } from './components/ui';
-import { DrawerFront, useShelfCounts } from './components/catalog';
+import { BookPlus, DrawerFront, Paw, useShelfCounts } from './components/catalog';
 import { isShelf, loadShelf, saveShelf, type Shelf } from './lib/shelf';
 import { STATUS_LABEL } from './lib/types';
 import ReadingNow from './screens/ReadingNow';
@@ -56,7 +56,7 @@ export default function App() {
   };
 
   const inBooks = route.name === 'books' || route.name === 'book';
-  // `on` is where the drawer shows: phones have four, wider screens have all eight.
+  // `on` is where the drawer shows: phones have two, wider screens have one for each shelf.
   const drawer = (hash: string, label: string, current: boolean, on: '' | 'wide-only' | 'phone-only' = '', count?: number) => (
     <a key={hash} href={`#${hash}`} className={`drawer ${on}`} aria-current={current ? 'page' : undefined}>
       <DrawerFront label={label} count={count} />
@@ -72,23 +72,32 @@ export default function App() {
             ChapterCat
             <span className="tagline wide-only">My card catalog</span>
           </div>
-          <button className="btn phone-only" onClick={() => setHelp(true)}>
-            <span aria-hidden="true">?</span> Help
+          <button type="button" className="extra phone-only" onClick={() => setHelp(true)}>
+            <Paw sign="help" /> <span>Help</span>
           </button>
           <img className="peek wide-only" src="./charlie-peek.svg" alt="" />
         </header>
-        <nav className="nav cabinet" aria-label="Main">
-          {drawer('reading', 'Reading now', route.name === 'reading', '', counts?.reading)}
-          {drawer('books', 'My books', inBooks, 'phone-only')}
-          {drawer('books-want', STATUS_LABEL.want, inBooks && shelf === 'want', 'wide-only', counts?.want)}
-          {drawer('books-finished', STATUS_LABEL.finished, inBooks && shelf === 'finished', 'wide-only', counts?.finished)}
-          {drawer('books-setaside', STATUS_LABEL.setaside, inBooks && shelf === 'setaside', 'wide-only', counts?.setaside)}
-          {drawer('books-all', 'All my books', inBooks && (shelf === 'all' || shelf === 'reading'), 'wide-only', counts?.all)}
-          {drawer('add', 'Add a book', route.name === 'add')}
-          {drawer('settings', 'Settings', route.name === 'settings' || route.name === 'import')}
-          <button type="button" className="drawer wide-only" onClick={() => setHelp(true)}>
-            <DrawerFront label="Help" />
-          </button>
+        <nav className="nav" aria-label="Main">
+          {/* The drawers hold books, and only books. */}
+          <div className="cabinet drawers">
+            {drawer('reading', 'Reading now', route.name === 'reading', '', counts?.reading)}
+            {drawer('books', 'My books', inBooks, 'phone-only')}
+            {drawer('books-want', STATUS_LABEL.want, inBooks && shelf === 'want', 'wide-only', counts?.want)}
+            {drawer('books-finished', STATUS_LABEL.finished, inBooks && shelf === 'finished', 'wide-only', counts?.finished)}
+            {drawer('books-setaside', STATUS_LABEL.setaside, inBooks && shelf === 'setaside', 'wide-only', counts?.setaside)}
+            {drawer('books-all', 'All my books', inBooks && (shelf === 'all' || shelf === 'reading'), 'wide-only', counts?.all)}
+          </div>
+          <div className="extras">
+            <a href="#add" className="extra add" aria-current={route.name === 'add' ? 'page' : undefined}>
+              <BookPlus /> <span>Add a book</span>
+            </a>
+            <a href="#settings" className="extra" aria-current={route.name === 'settings' || route.name === 'import' ? 'page' : undefined}>
+              <Paw sign="settings" /> <span>Settings</span>
+            </a>
+            <button type="button" className="extra wide-only" onClick={() => setHelp(true)}>
+              <Paw sign="help" /> <span>Help</span>
+            </button>
+          </div>
         </nav>
         <main>
           {route.name === 'reading' && <ReadingNow />}

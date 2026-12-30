@@ -135,8 +135,8 @@ h1:focus { outline: none !important; box-shadow: none !important; }
 main { flex: 1; width: 100%; max-width: 1060px; margin: 0 auto; padding: 20px 14px 240px; }
 .narrow { max-width: 760px; margin: 0 auto; }
 
-/* The catalog cabinet. Phones: four drawers along the bottom.
-   Wider screens: all eight at the top. */
+/* The catalog cabinet. Phones: two drawers in the bar along
+   the bottom. Wider screens: one for each shelf, at the top. */
 .cabinet { display: grid; gap: 7px; padding: 7px 7px 14px; background: var(--frame); border-radius: 5px; }
 .drawer {
   display: flex; flex-direction: column; align-items: center; justify-content: space-between; gap: 7px;
@@ -166,11 +166,37 @@ main { flex: 1; width: 100%; max-width: 1060px; margin: 0 auto; padding: 20px 14
 .shelves { grid-template-columns: repeat(2, minmax(0, 1fr)); margin-bottom: 18px; }
 .shelves .drawer:first-child { grid-column: 1 / -1; margin-bottom: 6px; }
 
-.nav {
-  position: fixed; left: 0; right: 0; bottom: 0; z-index: 10; border-radius: 0;
-  grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 4px;
-  padding: 5px 4px max(12px, env(safe-area-inset-bottom));
+/* Everything that isn't a shelf: a book with a plus, and Charlie's paw prints. */
+.extra {
+  display: flex; align-items: center; justify-content: center; gap: 12px;
+  min-height: 48px; padding: 4px 8px; margin: 0; cursor: pointer;
+  font: inherit; font-weight: 700; line-height: 1.12; text-align: center; text-decoration: none;
+  color: inherit; background: none; border: 0; border-radius: 8px;
 }
+.extra svg { flex: none; display: block; }
+.extra[aria-current='page'] > span { text-decoration: underline; text-decoration-thickness: 4px; text-underline-offset: 0.25em; }
+.extra:hover svg { transform: rotate(-5deg); }
+.paw { fill: currentColor; width: 44px; height: 42px; }
+.paw .sign { fill: none; stroke: var(--behind); stroke-width: 3.2; stroke-linecap: round; stroke-linejoin: round; }
+.book-plus { width: 37px; height: 42px; fill: none; }
+.book-plus .pages { fill: #FFFDF5; }
+.book-plus .edges { stroke: #6B5A48; stroke-width: 1.2; }
+.book-plus .cloth { fill: var(--primary); stroke: currentColor; stroke-width: 2; stroke-linejoin: round; }
+.book-plus .hinge { stroke: var(--on-primary); stroke-width: 1.5; opacity: 0.55; }
+.book-plus .plus { stroke: var(--on-primary); stroke-width: 6; stroke-linecap: round; }
+:root[data-theme='contrast'] .book-plus .edges { stroke: #000000; }
+/* The sign on a paw is cut out in the colour behind it. */
+.topbar, .nav { --behind: var(--frame); }
+
+.nav {
+  position: fixed; left: 0; right: 0; bottom: 0; z-index: 10;
+  display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 4px;
+  padding: 5px 4px max(12px, env(safe-area-inset-bottom));
+  background: var(--frame); color: var(--on-frame);
+}
+.nav .drawers { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 4px; padding: 0; }
+.nav .extras { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 4px; }
+.nav .extra { flex-direction: column; gap: 5px; padding: 3px 0; font-size: min(0.85rem, 5.1vw); }
 .nav .drawer { padding: 4px 3px 7px; min-height: 84px; }
 .nav .plate { border-width: 2px; padding: 2px 0; font-size: min(0.85rem, 5.1vw); min-height: 50px; }
 
@@ -183,12 +209,26 @@ main { flex: 1; width: 100%; max-width: 1060px; margin: 0 auto; padding: 20px 14
   .topbar .name { font-size: 1.9rem; }
   .topbar .tagline { display: block; margin-top: 4px; font: 400 1.05rem/1.4 'Atkinson Hyperlegible', Verdana, sans-serif; }
   .topbar .peek { position: absolute; right: 60px; bottom: -14px; width: 196px; z-index: 2; pointer-events: none; }
-  .nav { position: static; z-index: auto; gap: 12px; padding: 12px 12px 18px; border-radius: 5px; box-shadow: 0 8px 18px rgb(0 0 0 / 0.4); }
-  .nav .drawer { min-height: 112px; padding: 12px 12px 10px; }
+  .topbar, .nav { --behind: var(--bg); }
+  .nav { position: static; z-index: auto; display: block; padding: 0; background: none; color: var(--on-bg); }
+  .nav .drawers { grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 12px; padding: 12px 12px 20px; box-shadow: 0 8px 18px rgb(0 0 0 / 0.4); }
+  .nav .extras { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 34px; padding: 22px 4px 0; }
+  .nav .extra { flex-direction: row; gap: 14px; font-size: 1.1rem; }
+  .nav .extra.add { margin-right: auto; }
+  .nav .paw { width: 70px; height: 68px; }
+  .nav .book-plus { width: 63px; height: 72px; }
+  .nav .drawer { min-height: 116px; padding: 12px 10px 10px; }
   .nav .plate { border-width: 4px; padding: 4px; font-size: 1rem; min-height: 44px; }
   .nav .pull { width: 52px; height: 20px; }
   .nav .drawer[aria-current='page'] { transform: translateY(7px); }
   main { padding-top: 30px; padding-bottom: 140px; }
+}
+
+/* Tablets: five drawers are narrow, so the labels get the room. */
+@media (min-width: 760px) and (max-width: 959.98px) {
+  .nav .drawers { gap: 8px; padding-inline: 8px; }
+  .nav .drawer { padding-inline: 4px; }
+  .nav .plate { border-width: 3px; padding-inline: 1px; }
 }
 
 /* Buttons: 56px primary, 48px everything else, 12px apart */
