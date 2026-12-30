@@ -1,33 +1,25 @@
-import { useMemo, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import { useLiveQuery } from 'dexie-react-hooks';
 import { db } from '../lib/db';
-import { STATUS_ORDER, STATUS_LABEL, type Status } from '../lib/types';
+import { STATUS_LABEL } from '../lib/types';
 import { Cover, StatusTag } from '../components/ui';
+import { DrawerFront, useShelfCounts } from '../components/catalog';
+import { SHELVES, type Shelf } from '../lib/shelf';
 import { matches } from '../lib/search';
 
-type Filter = Status | 'all';
-const FILTER_KEY = 'srt-shelf';
 const PAGE = 60;
 
-export default function MyBooks() {
+export default function MyBooks({ shelf: filter, onShelf }: { shelf: Shelf; onShelf: (s: Shelf) => void }) {
   const books = useLiveQuery(() => db.books.toArray(), []);
-  const [filter, setFilterState] = useState<Filter>(() => (sessionStorage.getItem(FILTER_KEY) as Filter) || 'all');
   const [q, setQ] = useState('');
   const [sort, setSort] = useState<'title' | 'author' | 'added'>('added');
   const [shown, setShown] = useState(PAGE);
   const [collection, setCollection] = useState('');
 
-  const setFilter = (f: Filter) => {
-    setFilterState(f);
-    setShown(PAGE);
-    try { sessionStorage.setItem(FILTER_KEY, f); } catch { /* ignore */ }
-  };
+  const counts = useShelfCounts();
 
-  const counts = useMemo(() => {
-    const c: Record<Filter, number> = { all: 0, want: 0, reading: 0, finished: 0, setaside: 0 };
-    for (const b of books ?? []) { c[b.status]++; c.all++; }
-    return c;
-  }, [books]);
+  // A different drawer starts from the top of its list.
+  useEffect(() => setShown(PAGE), [filter]);
 
   const collections = useMemo(
     () => [...new Set((books ?? []).flatMap((b) => b.collections))].sort((a, b) => a.localeCompare(b)),
@@ -49,19 +41,23 @@ export default function MyBooks() {
 
   return (
     <section>
-      <h1 tabIndex={-1}>My books</h1>
-      <div className="tabs" role="group" aria-label="Show">
-        {(['all', ...STATUS_ORDER] as Filter[]).map((f) => (
-          <button key={f} className="btn" aria-pressed={filter === f} onClick={() => setFilter(f)}>
-            {f === 'all' ? 'All' : STATUS_LABEL[f]} ({counts[f]})
+      <h1 tabIndex={-1}>{filter === 'all' ? 'My books' : `My books: ${STATUS_LABEL[filter]}`}</h1>
+      <div className="with-filters">
+      <div>
+      {/* On wider screens these drawers are part of the main cabinet. */}
+      <div className="cabinet shelves" role="group" aria-label="Show">
+        {SHELVES.map((f) => (
+          <button key={f} type="button" className="drawer" aria-pressed={filter === f} onClick={() => onShelf(f)}>
+            <DrawerFront label={f === 'all' ? 'All' : STATUS_LABEL[f]} count={counts?.[f]} />
           </button>
         ))}
       </div>
+      <div className="card">
       <div className="field">
         <label htmlFor="find">Find a book</label>
         <input id="find" type="search" placeholder="Title, author or ISBN" value={q} onChange={(e) => { setQ(e.target.value); setShown(PAGE); }} />
       </div>
-      <div className="row" style={{ marginBottom: 16 }}>
+      <div className="row">
         <div style={{ flex: '1 1 200px' }}>
           <label htmlFor="sort">Order</label>
           <select id="sort" value={sort} onChange={(e) => setSort(e.target.value as typeof sort)}>
@@ -80,7 +76,10 @@ export default function MyBooks() {
           </div>
         )}
       </div>
+      </div>
+      </div>
 
+      <div>
       {books && (
         <p aria-live="polite" className="muted">
           {list.length === 1 ? '1 book' : `${list.length} books`}
@@ -116,6 +115,8 @@ export default function MyBooks() {
           Show more ({list.length - shown} more)
         </button>
       )}
+      </div>
+      </div>
     </section>
   );
 }

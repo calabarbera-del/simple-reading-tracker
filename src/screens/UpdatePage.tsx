@@ -1,14 +1,16 @@
 import { useState } from 'react';
 import type { Book } from '../lib/types';
 import { Dialog, Stars, useToast } from '../components/ui';
-import { db, updateBook } from '../lib/db';
+import { Stamp } from '../components/catalog';
+import { today } from '../lib/dates';
+import { db, putBook, updateBook } from '../lib/db';
 import { reachesEnd, statusChanges } from '../lib/progress';
 
 type Step = 'page' | 'askFinish' | 'finish';
 
-export default function UpdatePage({ book, onClose }: { book: Book; onClose: () => void }) {
+export default function UpdatePage({ book, start = 'page', onClose }: { book: Book; start?: Step; onClose: () => void }) {
   const toast = useToast();
-  const [step, setStep] = useState<Step>('page');
+  const [step, setStep] = useState<Step>(start);
   const [percentMode, setPercentMode] = useState(!!book.percentMode);
   const [value, setValue] = useState<string>(String((percentMode ? book.percent : book.currentPage) ?? ''));
   const [pages, setPages] = useState<string>(book.pages ? String(book.pages) : '');
@@ -58,7 +60,7 @@ export default function UpdatePage({ book, onClose }: { book: Book; onClose: () 
     const notes = thought.trim() ? [fresh.notes, thought.trim()].filter(Boolean).join('\n\n') : fresh.notes;
     await updateBook(book.id, { ...statusChanges(fresh, 'finished'), rating, notes });
     onClose();
-    toast(`Well done! ${book.title} is now on your Finished shelf.`, () => updateBook(book.id, fresh));
+    toast(`Well done! ${book.title} is now on your Finished shelf.`, () => putBook(fresh));
   }
 
   return (
@@ -128,6 +130,8 @@ export default function UpdatePage({ book, onClose }: { book: Book; onClose: () 
 
       {step === 'finish' && (
         <form onSubmit={(e) => { e.preventDefault(); finish(); }}>
+          <p style={{ fontWeight: 700 }}>{book.title}</p>
+          <p className="big-stamp"><span>Finished</span><Stamp date={today()} /></p>
           <p>Would you like to rate it? Both of these are optional.</p>
           <div className="field">
             <Stars value={rating} onChange={setRating} />

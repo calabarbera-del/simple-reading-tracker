@@ -32,18 +32,22 @@ const themes = {
 
 describe.each(Object.entries(themes))('%s theme', (_name, t) => {
   it('text meets 7:1', () => {
-    for (const bg of [t.bg, t.surface, t.soft]) {
+    for (const bg of [t.surface, t.soft]) {
       expect(ratio(t.ink, bg)).toBeGreaterThanOrEqual(7);
       expect(ratio(t['ink-2'], bg)).toBeGreaterThanOrEqual(7);
       expect(ratio(t.primary, bg)).toBeGreaterThanOrEqual(7); // links
     }
     expect(ratio(t['on-primary'], t.primary)).toBeGreaterThanOrEqual(7);
-    expect(ratio(t.bg, t.ink)).toBeGreaterThanOrEqual(7); // toast
+    expect(ratio(t['on-bg'], t.bg)).toBeGreaterThanOrEqual(7); // headings on the wall
+    expect(ratio(t['on-frame'], t.frame)).toBeGreaterThanOrEqual(7); // phone header
+    expect(ratio(t.surface, t.ink)).toBeGreaterThanOrEqual(7); // toast
   });
   it('borders and focus rings meet 4.5:1', () => {
-    expect(ratio(t.line, t.bg)).toBeGreaterThanOrEqual(4.5);
     expect(ratio(t.line, t.surface)).toBeGreaterThanOrEqual(4.5);
-    expect(ratio(t.focus, t.bg)).toBeGreaterThanOrEqual(4.5);
+    // The focus ring has two bands: at least one must stand out on the wall and on cards.
+    for (const bg of [t.bg, t.surface]) {
+      expect(Math.max(ratio(t.focus, bg), ratio(t['focus-gap'], bg))).toBeGreaterThanOrEqual(4.5);
+    }
   });
 });
 
@@ -52,4 +56,8 @@ it('paper danger and success buttons meet 7:1 with white text', () => {
   expect(ratio('#FFFFFF', paper.success)).toBeGreaterThanOrEqual(7);
   expect(ratio(paper.success, paper.surface)).toBeGreaterThanOrEqual(7);
   expect(ratio(paper.danger, paper.surface)).toBeGreaterThanOrEqual(7);
+});
+
+it('progress bar fill stands out from its track', () => {
+  for (const t of Object.values(themes)) expect(ratio(t.primary, t.track)).toBeGreaterThanOrEqual(4.5);
 });

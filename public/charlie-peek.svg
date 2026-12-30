@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="34 44 390 236">
+  <!-- Charlie peeking over the cabinet: the top of the head stops at the cabinet edge (y 250), one paw hangs over it -->
+  <clipPath id="edge"><rect x="0" y="0" width="512" height="250"/></clipPath>
+  <g clip-path="url(#edge)">
+  <!-- ears -->
+  <path d="M120 190 L138 52 L236 120Z" fill="#141414"/>
+  <path d="M392 190 L374 52 L276 120Z" fill="#141414"/>
+  <path d="M146 160 L154 86 L210 124Z" fill="#4A4246"/>
+  <path d="M366 160 L358 86 L302 124Z" fill="#4A4246"/>
+  <g stroke="#E8E8E8" stroke-width="3" stroke-linecap="round" opacity="0.8">
+    <path d="M160 150 L176 116"/><path d="M168 154 L188 124"/>
+    <path d="M352 150 L336 116"/><path d="M344 154 L324 124"/>
+  </g>
+  <!-- head -->
+  <ellipse cx="256" cy="215" rx="150" ry="128" fill="#141414"/>
+  <!-- eyes -->
+  <ellipse cx="192" cy="205" rx="30" ry="33" fill="#F2B33D"/>
+  <ellipse cx="320" cy="205" rx="30" ry="33" fill="#F2B33D"/>
+  <ellipse cx="192" cy="205" rx="6" ry="25" fill="#141414"/>
+  <ellipse cx="320" cy="205" rx="6" ry="25" fill="#141414"/>
+  <circle cx="201" cy="193" r="5" fill="#FFFFFF"/>
+  <circle cx="329" cy="193" r="5" fill="#FFFFFF"/>
+  </g>
+  <ellipse cx="82" cy="252" rx="44" ry="25" fill="#FFFFFF" stroke="#141414" stroke-width="5"/>
+  <path d="M65 250V270M82 253V274M99 250V270" stroke="#8A8A8A" stroke-width="4" stroke-linecap="round"/>
+</svg>

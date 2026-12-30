@@ -1,6 +1,10 @@
-import { createContext, useCallback, useContext, useEffect, useRef, useState, type ReactNode } from 'react';
+import { createContext, useCallback, useContext, useEffect, useRef, useState, type CSSProperties, type ReactNode } from 'react';
 import type { Book, Status } from '../lib/types';
 import { STATUS_ICON, STATUS_LABEL } from '../lib/types';
+
+/* Cloth colours for books without a cover picture. White text on each is at least 7:1. */
+const CLOTH = ['#2C5872', '#6B3A1E', '#5A2340', '#3B4A2A', '#7A3B12', '#2B2B4E'];
+const cloth = (title: string) => CLOTH[[...title].reduce((n, c) => (n * 31 + c.charCodeAt(0)) % 9973, 7) % CLOTH.length];
 
 /* ---------- Cover: the real cover, or a drawn one with the title ---------- */
 export function Cover({ book, className = '' }: { book: Pick<Book, 'title' | 'coverUrl'>; className?: string }) {
@@ -8,7 +12,7 @@ export function Cover({ book, className = '' }: { book: Pick<Book, 'title' | 'co
   useEffect(() => setFailed(false), [book.coverUrl]);
   if (!book.coverUrl || failed) {
     return (
-      <div className={`cover drawn ${className}`} aria-hidden="true">
+      <div className={`cover drawn ${className}`} style={{ '--cloth': cloth(book.title) } as CSSProperties} aria-hidden="true">
         {book.title.slice(0, 60)}
       </div>
     );
